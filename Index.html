@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Casa Italia — Authentic Italian Dining</title>
+  <meta name="description" content="Casa Italia — authentic Italian cuisine, pasta, pizza, desserts, and reservations." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fff9f3;
+      --warm: #7c2d12;            /* deep Italian terracotta */
+      --muted: #8d6f60;
+      --card: #ffffff;
+      --accent-2: #e6b17e;        /* light gold for Italian ambiance */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--warm); }
+    .container { max-width:1100px; margin:0 auto; padding:18px; }
+
+    header { display:flex; justify-content:space-between; align-items:center; padding:10px 0; }
+    .brand { display:flex; gap:12px; align-items:center; }
+    .logo {
+      width:56px; height:56px; border-radius:12px;
+      background:linear-gradient(135deg, var(--warm), var(--accent-2));
+      display:flex; align-items:center; justify-content:center;
+      color:#fff; font-weight:800; font-size:20px;
+    }
+
+    nav { display:flex; gap:16px; }
+    nav a { text-decoration:none; color:var(--warm); font-weight:600; }
+
+    /* HERO */
+    .hero {
+      display:grid; grid-template-columns:1fr 420px;
+      gap:20px; align-items:center; margin:18px 0;
+    }
+
+    .hero-left .eyebrow { color:var(--muted); font-weight:600; }
+    .hero-left h1 { font-size:40px; margin:8px 0; }
+    .hero-left p { color:var(--muted); line-height:1.6; }
+
+    .btn {
+      background:var(--warm); color:#fff; padding:12px 16px;
+      border-radius:10px; border:none; cursor:pointer; font-weight:700;
+    }
+    .btn.ghost {
+      background:transparent; border:2px solid var(--warm); color:var(--warm);
+    }
+
+    .hero-right img {
+      width:100%; height:320px; object-fit:cover; border-radius:12px;
+    }
+
+    /* menu layout */
+    .controls{display:flex;gap:8px;align-items:center;margin-top:12px}
+    .search{flex:1;padding:10px;border-radius:10px;border:1px solid rgba(107,79,59,0.08)}
+    .filter{padding:10px;border-radius:10px;border:1px solid rgba(107,79,59,0.08);background:#fff}
+    .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+
+    .card{
+      background:var(--card);padding:12px;border-radius:10px;
+      border:1px solid rgba(107,79,59,0.06);display:flex;gap:10px;align-items:center;
+    }
+    .card img{width:84px;height:64px;object-fit:cover;border-radius:8px}
+    .card h4{margin:0;font-size:16px}
+    .price{font-weight:800;color:var(--warm)}
+
+    /* branches */
+    .branches{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+    .branch{background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(107,79,59,0.06)}
+
+    /* reservation */
+    .reserve{background:#fff;padding:12px;border-radius:12px;border:1px solid rgba(107,79,59,0.06)}
+    .reserve input, .reserve select{width:100%;padding:10px;margin-top:8px;border-radius:8px;border:1px solid rgba(107,79,59,0.08)}
+
+    footer{text-align:center;margin-top:30px;color:var(--muted)}
+
+    /* cart */
+    .cart-btn{
+      position:fixed;right:20px;bottom:20px;background:var(--warm);
+      color:#fff;border:none;padding:12px 16px;border-radius:999px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.12);cursor:pointer;
+    }
+    .cart-panel{
+      position:fixed;right:20px;bottom:80px;width:340px;max-height:70vh;
+      overflow:auto;background:var(--card);padding:12px;border-radius:12px;
+      box-shadow:0 18px 50px rgba(0,0,0,0.12);display:none;
+    }
+    .cart-panel.open{display:block}
+
+    @media(max-width:900px){
+      .hero{grid-template-columns:1fr}
+      nav{display:none}
+      .hero-right img{height:220px}
+      .cart-panel{right:12px;left:12px}
+    }
+  </style>
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <div class="logo">CI</div>
+      <div>
+        <div style="font-weight:800;font-size:20px">Casa Italia</div>
+        <small style="color:var(--muted)">Authentic Italian Restaurant</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#store">Locations</a>
+      <a href="#reserve">Reserve</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow">Traditional • Fresh • Italian</div>
+      <h1>Welcome to Casa Italia — A Taste of Italy</h1>
+      <p>Casa Italia serves handcrafted Italian pasta, wood-fired pizzas, rich espresso, and traditional desserts. A warm terracotta interior sets the mood for family gatherings, romantic dinners, and casual dining.</p>
+      <div style="margin-top:12px;display:flex;gap:10px">
+        <button class="btn" onclick="scrollToSection('menu')">View Menu</button>
+        <button class="btn ghost" onclick="scrollToSection('reserve')">Reserve a Table</button>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?q=80&w=800" alt="Casa Italia Dining">
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS -->
+  <section id="highlights">
+    <div class="row" style="margin-top:8px; display:flex;gap:18px">
+      <div class="col">
+        <div class="highlight" style="display:flex;gap:12px;align-items:center">
+          <div class="pill" style="background:var(--accent-2);padding:8px 12px;border-radius:999px;color:#5b3b2d;font-weight:700">Chef's Choice</div>
+          <div style="font-weight:700">Truffle Alfredo Pasta</div>
+        </div>
+        <div style="margin-top:8px;color:var(--muted)">We offer weekly Italian specials inspired by regional dishes from Tuscany, Rome, and Sicily.</div>
+      </div>
+
+      <div style="width:320px">
+        <div style="background:#fff;padding:12px;border-radius:12px;border:1px solid rgba(107,79,59,0.06)">
+          <div style="font-weight:700">Quick Links</div>
+          <div style="margin-top:8px;color:var(--muted)">Menu • Reserve • Locations • Contact</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" style="margin-top:18px">
+    <h2>Menu — Pasta, Pizza & Italian Classics</h2>
+
+    <div class="controls">
+      <input class="search" id="search" placeholder="Search dishes (e.g. pasta, pizza, tiramisu)" oninput="renderMenu()">
+      <select id="filter" class="filter" onchange="renderMenu()">
+        <option value="all">All</option>
+        <option value="pasta">Pasta</option>
+        <option value="pizza">Pizza</option>
+        <option value="drink">Drinks</option>
+        <option value="dessert">Desserts</option>
+        <option value="special">Chef Specials</option>
+      </select>
+    </div>
+
+    <div class="menu-grid" id="menuGrid"></div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section id="store" style="margin-top:24px">
+    <h2>Our Branches</h2>
+    <div class="branches" id="branches"></div>
+  </section>
+
+  <!-- RESERVATION -->
+  <section id="reserve" style="margin-top:24px">
+    <h2>Reserve a Table</h2>
+    <div class="reserve">
+      <form id="reserveForm" onsubmit="handleReserve(event)">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input name="name" placeholder="Full name" required />
+          <input name="phone" placeholder="Phone or email" required />
+          <input type="date" name="date" required />
+          <input type="time" name="time" required />
+          <select name="branch" required>
+            <option value="Rome">Rome</option>
+            <option value="Milan">Milan</option>
+            <option value="Venice">Venice</option>
+          </select>
+          <input type="number" name="guests" placeholder="Guests" min="1" max="20" value="2" />
+        </div>
+        <div style="margin-top:8px"><button class="btn">Reserve</button></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="margin-top:24px">
+    <h2>Contact & Social</h2>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px">
+
+      <div style="flex:1;min-width:240px;background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(107,79,59,0.06)">
+        <div style="font-weight:700">Contact Us</div>
+        <div style="color:var(--muted);margin-top:8px">
+          Email: info@casaitalia.example<br>
+          Phone: (02) 555-1234<br>
+          Via Roma 21, Manila
+        </div>
+      </div>
+
+      <div style="min-width:220px;background:#fff;padding:12px;border-radius:10px;border:1px solid rgba(107,79,59,0.06)">
+        <div style="font-weight:700">Follow Us</div>
+        <div style="margin-top:8px;color:var(--muted)">
+          <a href="#">Facebook</a> • <a href="#">Instagram</a> • <a href="#">TikTok</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer style="margin-top:28px">© Casa Italia • Authentic Italian Dining</footer>
+
+</div>
+
+<!-- CART -->
+<button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+
+<div class="cart-panel" id="cartPanel">
+  <h3>Your Order</h3>
+  <div id="cartItems"></div>
+  <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+    <strong>Total</strong>
+    <div id="cartTotal">₱0.00</div>
+  </div>
+  <div style="margin-top:12px;display:flex;gap:8px">
+    <button class="btn" onclick="checkout()">Checkout</button>
+    <button class="btn ghost" onclick="toggleCart()">Close</button>
+  </div>
+</div>
+
+<script>
+  // MENU — 20 Italian dishes
+  const MENU = [
+    {id:1, name:'Truffle Alfredo Pasta', cat:'pasta', price:320, img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836'},
+    {id:2, name:'Spaghetti Bolognese', cat:'pasta', price:290, img:'https://images.unsplash.com/photo-1604382354932-c8e8d1a79cd9'},
+    {id:3, name:'Carbonara Classica', cat:'pasta', price:310, img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0'},
+    {id:4, name:'Lasagna al Forno', cat:'pasta', price:350, img:'https://images.unsplash.com/photo-1589308078055-8253f74e0c13'},
+    {id:5, name:'Margherita Pizza', cat:'pizza', price:280, img:'https://images.unsplash.com/photo-1548365328-5b449bb9f265'},
+    {id:6, name:'Pepperoni Pizza', cat:'pizza', price:310, img:'https://images.unsplash.com/photo-1601924582971-c9c7a1659c36'},
+    {id:7, name:'Four Cheese Pizza', cat:'pizza', price:340, img:'https://images.unsplash.com/photo-1542281286-9e0a16bb7366'},
+    {id:8, name:'Prosciutto e Funghi Pizza', cat:'pizza', price:360, img:'https://images.unsplash.com/photo-1594007654729-407eedc4be3a'},
+    {id:9, name:'Tiramisu', cat:'dessert', price:180, img:'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b'},
+    {id:10, name:'Panna Cotta', cat:'dessert', price:160, img:'https://images.unsplash.com/photo-1599785209794-d3cdbd17d54c'},
+    {id:11, name:'Gelato (3 scoops)', cat:'dessert', price:150, img:'https://images.unsplash.com/photo-1626207807873-fc8d8ae98f06'},
+    {id:12, name:'Cannoli Siciliani', cat:'dessert', price:190, img:'https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b'},
+    {id:13, name:'Iced Espresso', cat:'drink', price:120, img:'https://images.unsplash.com/photo-1552566626-52f8b828add9'},
+    {id:14, name:'Affogato', cat:'drink', price:150, img:'https://images.unsplash.com/photo-1589387097667-5f6da6daf706'},
+    {id:15, name:'Lemon Iced Tea (Homemade)', cat:'drink', price:90, img:'https://images.unsplash.com/photo-1551024601-bec78aea704b'},
+    {id:16, name:'Soda Italiano (Lemon / Strawberry)', cat:'drink', price:110, img:'https://images.unsplash.com/photo-1562059390-a761a084768e'},
+    {id:17, name:'Risotto ai Funghi', cat:'special', price:370, img:'https://images.unsplash.com/photo-1589302168068-964664d93dc0'},
+    {id:18, name:'Osso Buco', cat:'special', price:420, img:'https://images.unsplash.com/photo-1547592166-23ac45744acd'},
+    {id:19, name:'Caprese Salad', cat:'special', price:250, img:'https://images.unsplash.com/photo-1568051243853-07e132ed1b07'},
+    {id:20, name:'Bruschetta Set', cat:'special', price:200, img:'https://images.unsplash.com/photo-1551024601-bec78aea704b'},
+  ];
+
+  // Branches
+  const BRANCHES = [
+    {name: 'Rome Branch', addr: 'Via Roma 21, Manila', hours:'10AM - 10PM'},
+    {name: 'Milan Branch', addr: 'Milano Ave, Makati', hours:'10AM - 9PM'},
+    {name: 'Venice Branch', addr: 'Venetian Blvd, Pasay', hours:'11AM - 11PM'},
+  ];
+
+  // Render branches
+  const branchesEl = document.getElementById('branches');
+  BRANCHES.forEach(b=>{
+    const d=document.createElement('div');
+    d.className='branch';
+    d.innerHTML = `<strong>${b.name}</strong><div style="color:var(--muted);margin-top:6px">${b.addr}<br><small>Hours: ${b.hours}</small></div>`;
+    branchesEl.appendChild(d);
+  });
+
+  // Menu renderer
+  function renderMenu(){
+    const q = document.getElementById('search').value.trim().toLowerCase();
+    const f = document.getElementById('filter').value;
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML='';
+
+    const filtered = MENU.filter(i=>{
+      if(f !== 'all' && i.cat !== f) return false;
+      if(!q) return true;
+      return i.name.toLowerCase().includes(q);
+    });
+
+    filtered.forEach(i=>{
+      const el = document.createElement('div');
+      el.className='card';
+      el.innerHTML = `
+        <img src="${i.img}" alt="${i.name}">
+        <div style="flex:1">
+          <h4>${i.name}</h4>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">${i.cat}</div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">₱${i.price}</div>
+          <div style="margin-top:8px"><button class="btn" onclick='addToCart(${i.id})'>Add</button></div>
+        </div>
+      `;
+      grid.appendChild(el);
+    });
+  }
+
+  // CART
+  const CART = [];
+  function addToCart(id){
+    const item = MENU.find(m=>m.id===id);
+    const ex = CART.find(c=>c.id===id);
+    if(ex) ex.qty++; else CART.push({id:item.id,name:item.name,price:item.price,qty:1});
+    renderCart();
+    document.getElementById('cartPanel').classList.add('open');
+  }
+
+  function renderCart(){
+    const box=document.getElementById('cartItems');
+    box.innerHTML='';
+    let total=0, count=0;
+    CART.forEach(i=>{
+      total += i.qty*i.price;
+      count += i.qty;
+      const r=document.createElement('div');
+      r.style.padding='8px 0';
+      r.innerHTML = `${i.name} x${i.qty} — ₱${(i.qty*i.price).toFixed(2)}`;
+      box.appendChild(r);
+    });
+    document.getElementById('cartTotal').textContent = '₱' + total.toFixed(2);
+    document.getElementById('cartCount').textContent = count;
+  }
+
+  function toggleCart(){ document.getElementById('cartPanel').classList.toggle('open'); }
+
+  function checkout(){
+    if(CART.length === 0){ alert('Your cart is empty.'); return }
+    alert('Your order has been placed! Grazie mille!');
+    CART.length=0; renderCart(); toggleCart();
+  }
+
+  // Reservation handler
+  function handleReserve(e){
+    e.preventDefault();
+    const data = new FormData(e.target);
+    alert(
+      `Reservation confirmed for ${data.get('name')} on ${data.get('date')} at ${data.get('time')}.`
+    );
+    e.target.reset();
+  }
+
+  // initial render
+  renderMenu();
+  renderCart();
+</script>
+
+</body>
+</html>
